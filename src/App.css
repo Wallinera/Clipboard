@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-strongCyan: hsl(171, 66%, 44%);
+  --color-lightBlue: hsl(233, 100%, 69%);
+  --color-darkGrayishBlue: hsl(210, 10%, 33%);
+  --color-grayishBlue: hsl(201, 11%, 66%);
+
+  --font-bai: Bai Jamjuree, sans-serif;
+
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 976px;
+  --breakpoint-xl: 1440px;
+}
+
+@layer base {
+  h3 {
+    @apply mb-8 text-4xl font-bold text-darkGrayishBlue font-bai md:text-5xl;
+  }
+  h5 {
+    @apply mb-2 text-2xl font-bold text-darkGrayishBlue;
+  }
+  p {
+    @apply max-w-3xl mx-auto mb-10 text-2xl text-grayishBlue;
+  }
+  body {
+    @apply bg-[url(./images/bg-header-desktop.png)] bg-no-repeat bg-contain;
+  }
+  @media (max-width: 576px) {
+    body {
+      @apply bg-[url(./images/bg-header-mobile.png)];
+    }
+  }
+}
+
+@layer components {
+  .hero__button {
+    @apply py-4 px-8 rounded-full shadow-lg bg-lightBlue duration-200 hover:opacity-80;
+  }
+  .container {
+    @apply max-w-6xl mx-auto text-center mb-40 px-10 pt-16;
+  }
+  .footer__wrapper {
+    @apply flex flex-col items-center justify-between md:flex-row;
+  }
+}
+
+.hero__logo {
+  @apply mx-auto my-16;
+}
+
+.button-container {
+  @apply flex flex-col justify-center w-full space-y-6 text-xl text-white md:flex-row md:space-y-0 md:space-x-4;
+}
+
+.features__wrapper {
+  @apply flex flex-col md:flex-row md:space-x-32 relative;
+}
+
+.features__item-container {
+  @apply flex flex-col mt-16 mb-24 gap-12 text-xl md:w-1/2 md:mb-60 md:text-left md:pl-16 md:mt-0;
+}
+
+.supercharge__item-container {
+  @apply flex flex-col items-center justify-between gap-16 md:flex-row md:gap-12;
+}
+
+.supercharge__item {
+  @apply flex flex-col items-center gap-5;
+}
+
+.references__container {
+  @apply flex flex-col items-center justify-between max-w-6xl px-10 mx-auto gap-16 my-44 md:flex-row md:gap-0;
+}
+
+.footer__menu-container {
+  @apply flex flex-col gap-4 md:flex-row md:ml-24 md:gap-24;
+}
+
+.footer__socials {
+  @apply flex justify-between w-32 py-1;
+}
+.ficon:hover {
+  filter: invert(53%) sepia(68%) saturate(434%) hue-rotate(121deg)
+    brightness(101%) contrast(94%);
+}
