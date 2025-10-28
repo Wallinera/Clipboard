@@ -5,6 +5,8 @@ import devices from "./images/image-devices.png";
 import blacklistSvg from "./images/icon-blacklist.svg";
 import textSvg from "./images/icon-text.svg";
 import previewSvg from "./images/icon-preview.svg";
+import hamburgerMenuSvg from "./images/menu-outline.svg";
+import menuCloseSvg from "./images/close-outline.svg";
 
 import googleLogo from "./images/logo-google.png";
 import ibmLogo from "./images/logo-ibm.png";
@@ -16,9 +18,17 @@ import facebookLogo from "./images/icon-facebook.svg";
 import instaLogo from "./images/icon-instagram.svg";
 import twitterLogo from "./images/icon-twitter.svg";
 
+import { useState } from "react";
+import { useMediaQuery } from "react-responsive";
+
 export default function App() {
+  const isMobile = useMediaQuery({
+    query: "(max-width: 576px)",
+  });
+
   return (
     <main>
+      <Navigation isMobile={isMobile} />
       <Hero />
       <Snippets />
       <Features />
@@ -28,6 +38,93 @@ export default function App() {
       <CTA />
       <Footer />
     </main>
+  );
+}
+
+function Navigation({ isMobile }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  function handleMenuBtn() {
+    setIsMenuOpen(!isMenuOpen);
+  }
+
+  function handleNavLink(e) {
+    e.preventDefault(); // prevent default anchor behavior if it's a link
+    const targetId = e.currentTarget.getAttribute("href")?.replace("#", "");
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      const offset = 100;
+      const topPosition =
+        targetElement.getBoundingClientRect().top + window.scrollY - offset;
+
+      window.scrollTo({
+        top: topPosition,
+        behavior: "smooth",
+      });
+    }
+  }
+
+  return (
+    <header>
+      {isMobile ? (
+        <div className={`nav ${isMenuOpen ? "bg-gray-300" : ""}`}>
+          {isMobile && (
+            <img
+              src={isMenuOpen ? menuCloseSvg : hamburgerMenuSvg}
+              alt="navigation button"
+              className="w-10 cursor-pointer hover:opacity-50"
+              onClick={handleMenuBtn}
+            />
+          )}
+          {isMobile && isMenuOpen && (
+            <div className="nav__links">
+              <a href="#features" className="nav__link" onClick={handleNavLink}>
+                Features
+              </a>
+              <a href="#access" className="nav__link" onClick={handleNavLink}>
+                Access
+              </a>
+              <a
+                href="#supercharge"
+                className="nav__link"
+                onClick={handleNavLink}
+              >
+                Supercharge
+              </a>
+              <a
+                href="#references"
+                className="nav__link"
+                onClick={handleNavLink}
+              >
+                References
+              </a>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="nav">
+          <div className="nav__links">
+            <a href="#features" className="nav__link" onClick={handleNavLink}>
+              Features
+            </a>
+            <a href="#access" className="nav__link" onClick={handleNavLink}>
+              Access
+            </a>
+            <a
+              href="#supercharge"
+              className="nav__link"
+              onClick={handleNavLink}
+            >
+              Supercharge
+            </a>
+            <a href="#references" className="nav__link" onClick={handleNavLink}>
+              References
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
 
@@ -76,7 +173,7 @@ function Snippets() {
 
 function Features() {
   return (
-    <section>
+    <section id="features">
       <div className="container mb-20">
         <div className="features__wrapper">
           <div className="md:w-1/2">
@@ -116,7 +213,7 @@ function FeaturesItem({ headingContent, children }) {
 
 function AccessAnywhere() {
   return (
-    <section>
+    <section id="access">
       <div className="container ">
         <h3>Access Clipboard Anywhere</h3>
         <p className="mb-24 text-xl leading-9">
@@ -132,7 +229,7 @@ function AccessAnywhere() {
 
 function SuperCharge() {
   return (
-    <section>
+    <section id="supercharge">
       <div className="container">
         <h3>Supercharge your work flow</h3>
         <p className="mb-16  leading-9">
@@ -174,7 +271,7 @@ function SuperchargeItem({ imgUrl, headingContent, children }) {
 
 function References() {
   return (
-    <section>
+    <section id="references">
       <div className="references__container">
         <img src={googleLogo} alt="google" />
         <img src={ibmLogo} alt="ibm" />

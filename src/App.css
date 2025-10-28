@@ -44,6 +44,17 @@
   .footer__wrapper {
     @apply flex flex-col items-center justify-between md:flex-row;
   }
+  .nav {
+    @apply flex w-full items-center  p-5 transition-all duration-500;
+  }
+}
+
+.nav__links {
+  @apply flex items-center justify-between mx-auto gap-2 text-lg text-gray-50 font-semibold md:gap-20 md:text-xl md:text-darkGrayishBlue;
+}
+
+.nav__link {
+  @apply hover:text-strongCyan transition-colors duration-200;
 }
 
 .hero__logo {
